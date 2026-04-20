@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillSync - Dashboard</title>
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .action-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 3rem 2rem;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+        }
+        .action-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            background: rgba(255, 255, 255, 0.15);
+        }
+        .action-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Global Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark w-100 px-4 py-3" style="background: rgba(0,0,0,0.2); border-bottom: 1px solid rgba(255,255,255,0.1);">
+    <div class="container-fluid">
+        <a class="navbar-brand fw-bold fs-3 text-white" th:href="@{/dashboard}" style="text-shadow: 1px 1px 3px rgba(0,0,0,0.2);">
+            <i class="bi bi-braces-asterisk me-2 text-info"></i>SkillSync
+        </a>
+        <div class="d-flex align-items-center">
+            <a th:href="@{/dashboard}" class="nav-link text-white me-4 fw-bold hover-scale">Dashboard</a>
+            <form th:action="@{/logout}" method="post" class="m-0">
+                <button type="submit" class="btn btn-outline-light btn-sm rounded-pill px-4 fw-bold shadow-sm hover-scale">Logout <i class="bi bi-box-arrow-right ms-1"></i></button>
+            </form>
+        </div>
+    </div>
+</nav>
+
+<div class="container d-flex flex-column align-items-center justify-content-center flex-grow-1 mt-5 mb-5 pb-5">
+    <h1 class="display-4 fw-bold text-white mb-5 text-center" style="text-shadow: 0 4px 10px rgba(0,0,0,0.3);">
+        Welcome, <span class="text-info text-capitalize" th:text="${username}">User</span>!
+    </h1>
+
+    <div class="row w-100 mb-5 pb-3" style="max-width: 900px;">
+        <!-- Card 1 (Analyze) -->
+        <div class="col-md-6 mb-4 mb-md-0">
+            <a th:href="@{/upload}" class="text-decoration-none border-0 pulse-hover d-block h-100">
+                <div class="action-card text-center h-100 shadow-lg">
+                    <i class="bi bi-magic action-icon" style="color: #0dcaf0;"></i>
+                    <h3 class="fw-bold text-white mb-2">Resume Lab</h3>
+                    <p class="text-white-50 m-0">Upload and scan against a JD</p>
+                </div>
+            </a>
+        </div>
+        <!-- Card 2 (History) -->
+        <div class="col-md-6">
+            <a th:href="@{/history}" class="text-decoration-none border-0 hover-scale d-block h-100">
+                <div class="action-card text-center h-100 shadow-lg" style="border-top: 4px solid #ffc107;">
+                    <i class="bi bi-inboxes action-icon" style="color: #ffc107;"></i>
+                    <h3 class="fw-bold text-white mb-2">Analysis Vault</h3>
+                    <p class="text-white-50 m-0">Access your past reports</p>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- Quick Stats Bar -->
+    <div class="d-flex flex-wrap justify-content-center gap-3 w-100 mt-2" style="max-width: 900px;">
+        <div class="glass-card py-2 px-4 rounded-pill d-flex align-items-center shadow-sm" style="padding: 0.75rem 1.5rem !important;">
+            <i class="bi bi-file-earmark-text text-info me-2 fs-5"></i>
+            <span class="text-white-50 me-2">Total Scans:</span>
+            <span class="text-white fw-bold fs-5" th:text="${totalScans ?: 0}">0</span>
+        </div>
+        <div class="glass-card py-2 px-4 rounded-pill d-flex align-items-center shadow-sm" style="padding: 0.75rem 1.5rem !important;">
+            <i class="bi bi-pie-chart text-success me-2 fs-5"></i>
+            <span class="text-white-50 me-2">Avg. Score:</span>
+            <span class="text-white fw-bold fs-5" th:text="${avgScore ?: '0.0%'}">0.0%</span>
+        </div>
+        <div class="glass-card py-2 px-4 rounded-pill d-flex align-items-center shadow-sm" style="padding: 0.75rem 1.5rem !important;">
+            <i class="bi bi-calendar-event text-warning me-2 fs-5"></i>
+            <span class="text-white-50 me-2">Last Scan Date:</span>
+            <span class="text-white fw-bold" th:text="${lastScanDate ?: 'N/A'}">N/A</span>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

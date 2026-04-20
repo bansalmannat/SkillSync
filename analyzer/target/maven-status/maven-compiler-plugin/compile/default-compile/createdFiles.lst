@@ -1,0 +1,12 @@
+com\skillsync\analyzer\controller\RegistrationController.class
+com\skillsync\analyzer\AnalyzerApplication.class
+com\skillsync\analyzer\model\User.class
+com\skillsync\analyzer\repository\UserRepository.class
+com\skillsync\analyzer\exception\InvalidFileTypeException.class
+com\skillsync\analyzer\model\ResumeAnalysis.class
+com\skillsync\analyzer\service\UserService.class
+com\skillsync\analyzer\service\FileParsingService.class
+com\skillsync\analyzer\service\AnalysisService.class
+com\skillsync\analyzer\controller\ResumeController.class
+com\skillsync\analyzer\repository\ResumeAnalysisRepository.class
+com\skillsync\analyzer\config\SecurityConfig.class

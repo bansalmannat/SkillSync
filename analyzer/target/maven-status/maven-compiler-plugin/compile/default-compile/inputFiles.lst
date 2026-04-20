@@ -1,0 +1,12 @@
+D:\skillsync\analyzer\src\main\java\com\skillsync\analyzer\AnalyzerApplication.java
+D:\skillsync\analyzer\src\main\java\com\skillsync\analyzer\config\SecurityConfig.java
+D:\skillsync\analyzer\src\main\java\com\skillsync\analyzer\controller\RegistrationController.java
+D:\skillsync\analyzer\src\main\java\com\skillsync\analyzer\controller\ResumeController.java
+D:\skillsync\analyzer\src\main\java\com\skillsync\analyzer\exception\InvalidFileTypeException.java
+D:\skillsync\analyzer\src\main\java\com\skillsync\analyzer\model\ResumeAnalysis.java
+D:\skillsync\analyzer\src\main\java\com\skillsync\analyzer\model\User.java
+D:\skillsync\analyzer\src\main\java\com\skillsync\analyzer\repository\ResumeAnalysisRepository.java
+D:\skillsync\analyzer\src\main\java\com\skillsync\analyzer\repository\UserRepository.java
+D:\skillsync\analyzer\src\main\java\com\skillsync\analyzer\service\AnalysisService.java
+D:\skillsync\analyzer\src\main\java\com\skillsync\analyzer\service\FileParsingService.java
+D:\skillsync\analyzer\src\main\java\com\skillsync\analyzer\service\UserService.java
